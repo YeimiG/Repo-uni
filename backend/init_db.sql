@@ -370,20 +370,6 @@ CREATE TABLE configuracion.periodos_notas (
     activo BOOLEAN DEFAULT TRUE
 );
 
-CREATE TABLE configuracion.permisos_edicion (
-    idPermiso SERIAL PRIMARY KEY,
-    idCatedratico INT NOT NULL REFERENCES docentes.Docente(idDocente) ON DELETE CASCADE,
-    idMateria INT NOT NULL REFERENCES academico.Materia(idMateria) ON DELETE CASCADE,
-    idGrupo INT NOT NULL REFERENCES grupos.Grupo(idGrupo) ON DELETE CASCADE,
-    puedeEditarNota1 BOOLEAN DEFAULT FALSE,
-    puedeEditarNota2 BOOLEAN DEFAULT FALSE,
-    puedeEditarNota3 BOOLEAN DEFAULT FALSE,
-    editadoNota1 BOOLEAN DEFAULT FALSE,
-    editadoNota2 BOOLEAN DEFAULT FALSE,
-    editadoNota3 BOOLEAN DEFAULT FALSE,
-    habilitadoPor INT REFERENCES seguridad.Usuario(idUsuario) ON DELETE SET NULL
-);
-
 -- ==============================================
 -- SCHEMA: ESTUDIANTES
 -- ==============================================
@@ -534,6 +520,20 @@ CREATE TABLE grupos.Grupo (
     observaciones TEXT,
     estado VARCHAR(50) DEFAULT 'ACTIVO',
     UNIQUE(idMateria, idPeriodo, numeroGrupo)
+);
+
+CREATE TABLE configuracion.permisos_edicion (
+    idPermiso SERIAL PRIMARY KEY,
+    idCatedratico INT NOT NULL REFERENCES docentes.Docente(idDocente) ON DELETE CASCADE,
+    idMateria INT NOT NULL REFERENCES academico.Materia(idMateria) ON DELETE CASCADE,
+    idGrupo INT NOT NULL REFERENCES grupos.Grupo(idGrupo) ON DELETE CASCADE,
+    puedeEditarNota1 BOOLEAN DEFAULT FALSE,
+    puedeEditarNota2 BOOLEAN DEFAULT FALSE,
+    puedeEditarNota3 BOOLEAN DEFAULT FALSE,
+    editadoNota1 BOOLEAN DEFAULT FALSE,
+    editadoNota2 BOOLEAN DEFAULT FALSE,
+    editadoNota3 BOOLEAN DEFAULT FALSE,
+    habilitadoPor INT REFERENCES seguridad.Usuario(idUsuario) ON DELETE SET NULL
 );
 
 CREATE TABLE grupos.GrupoHorario (

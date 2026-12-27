@@ -1,11 +1,22 @@
 require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const db = require("./config/db");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+app.get("/health", async (_req, res) => {
+  try {
+    await db.query("SELECT 1");
+    res.json({ status: "ok", database: "connected" });
+  } catch (error) {
+    console.error("Health check database failure:", error.message);
+    res.status(503).json({ status: "error", database: "unavailable" });
+  }
+});
 
 // ── Rutas móvil ──────────────────────────────────────────
 const appMobileRoutes = require("./routes/routesMobile/appMobileRoutes");

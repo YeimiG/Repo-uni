@@ -51,6 +51,8 @@ export interface PersonaResponse {
 
 export interface TipoDocumento {
   idTipoDocumento: number;
+  idtipodocumento?: number;
+  id?: number;
   nombre: string;
   abreviatura?: string;
   paisOrigen?: string;

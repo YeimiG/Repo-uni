@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: " https://rerun-mockup-salutary.ngrok-free.dev/api/app",
+  baseURL: "http://192.168.1.63:3001/api/app",
 
   timeout: 10000,
 });

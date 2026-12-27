@@ -78,8 +78,8 @@ export default function PersonasPage() {
       const res = await getTiposDocumento();
       if (res.success) {
         setTiposDocumento(
-          (res.data || res.tipos || []).map((t: any) => ({
-            id: t.idtipodocumento ?? t.idTipoDocumento ?? t.id,
+          res.data.map((t: TipoDocumento) => ({
+            idTipoDocumento: t.idtipodocumento ?? t.idTipoDocumento ?? t.id,
             nombre: t.nombre,
             abreviatura: t.abreviatura,
           })),
@@ -90,11 +90,11 @@ export default function PersonasPage() {
     } catch (e) {
       // fallback a lista conocida (IDs 1-5)
       setTiposDocumento([
-        { id: 1, nombre: "Documento Único de Identidad" },
-        { id: 2, nombre: "Pasaporte" },
-        { id: 3, nombre: "Carnet de Residente" },
-        { id: 4, nombre: "Número de Identificación Tributaria" },
-        { id: 5, nombre: "Carnet de Minoridad" },
+        { idTipoDocumento: 1, nombre: "Documento Único de Identidad" },
+        { idTipoDocumento: 2, nombre: "Pasaporte" },
+        { idTipoDocumento: 3, nombre: "Carnet de Residente" },
+        { idTipoDocumento: 4, nombre: "Número de Identificación Tributaria" },
+        { idTipoDocumento: 5, nombre: "Carnet de Minoridad" },
       ]);
     }
   };
@@ -391,7 +391,7 @@ export default function PersonasPage() {
                   {tiposDocumento &&
                     tiposDocumento.length > 0 &&
                     tiposDocumento.map((t) => (
-                      <option key={t.id} value={t.id}>
+                      <option key={t.idTipoDocumento} value={t.idTipoDocumento}>
                         {t.nombre}
                       </option>
                     ))}
@@ -409,7 +409,7 @@ export default function PersonasPage() {
                     form.idTipoDocumento
                       ? `Ej: Número de ${
                           tiposDocumento.find(
-                            (t) => t.id === form.idTipoDocumento,
+                            (t) => t.idTipoDocumento === form.idTipoDocumento
                           )?.nombre || "documento"
                         }`
                       : "Primero selecciona el tipo de documento"
